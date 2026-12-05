@@ -1,0 +1,178 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Student profile storing target exam, streak, XP, and daily study goal.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "targetExam": {
+          "type": "string",
+          "enum": ["JEE", "NEET", "CBSE_10", "CBSE_12", "FOUNDATION"]
+        },
+        "streakDays": { "type": "integer" },
+        "totalXp": { "type": "integer" },
+        "dailyGoalMinutes": { "type": "integer" },
+        "studiedMinutesToday": { "type": "integer" },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()"
+        }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "targetExam",
+        "streakDays",
+        "totalXp",
+        "dailyGoalMinutes",
+        "studiedMinutesToday",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "BatchEnrollment": {
+      "title": "BatchEnrollment",
+      "description": "Student enrollment and lecture progress within a PW or Next Toppers batch.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "batchId": { "type": "string" },
+        "batchTitle": { "type": "string" },
+        "platformTrack": {
+          "type": "string",
+          "enum": ["PW", "NEXT_TOPPERS"]
+        },
+        "completedLectureIds": { "type": "array" },
+        "bookmarkedLectureIds": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "batchId",
+        "batchTitle",
+        "platformTrack",
+        "completedLectureIds",
+        "bookmarkedLectureIds",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "StudyNote": {
+      "title": "StudyNote",
+      "description": "Personal revision note, formula sheet, or doubt entry authored by the student.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "batchId": { "type": "string" },
+        "subject": { "type": "string" },
+        "title": { "type": "string" },
+        "content": { "type": "string" },
+        "tag": {
+          "type": "string",
+          "enum": ["NOTE", "FORMULA", "DOUBT", "REVISION"]
+        },
+        "resolved": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "batchId",
+        "subject",
+        "title",
+        "content",
+        "tag",
+        "resolved",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "TestAttempt": {
+      "title": "TestAttempt",
+      "description": "Immutable record of a completed mock test or DPP quiz attempt.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "testId": { "type": "string" },
+        "testTitle": { "type": "string" },
+        "subject": { "type": "string" },
+        "score": { "type": "integer" },
+        "maxScore": { "type": "integer" },
+        "correctCount": { "type": "integer" },
+        "wrongCount": { "type": "integer" },
+        "skippedCount": { "type": "integer" },
+        "durationSeconds": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "testId",
+        "testTitle",
+        "subject",
+        "score",
+        "maxScore",
+        "correctCount",
+        "wrongCount",
+        "skippedCount",
+        "durationSeconds",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PlannerTask": {
+      "title": "PlannerTask",
+      "description": "Daily study timetable task or revision goal.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "subject": { "type": "string" },
+        "targetMinutes": { "type": "integer" },
+        "completed": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "title",
+        "subject",
+        "targetMinutes",
+        "completed",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Student profile and daily study metrics."
+    },
+    "/users/{userId}/enrollments/{batchId}": {
+      "schema": { "$ref": "#/entities/BatchEnrollment" },
+      "description": "Enrolled batches and lecture progress."
+    },
+    "/users/{userId}/studyNotes/{noteId}": {
+      "schema": { "$ref": "#/entities/StudyNote" },
+      "description": "Student-authored notes, formulas, and doubts."
+    },
+    "/users/{userId}/testAttempts/{attemptId}": {
+      "schema": { "$ref": "#/entities/TestAttempt" },
+      "description": "Submitted mock test and DPP quiz scores."
+    },
+    "/users/{userId}/plannerTasks/{taskId}": {
+      "schema": { "$ref": "#/entities/PlannerTask" },
+      "description": "Daily study planner tasks."
+    }
+  }
+}

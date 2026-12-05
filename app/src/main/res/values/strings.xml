@@ -1,0 +1,21 @@
+<resources>
+    <string name="app_name">NextPrep</string>
+    <string name="brand_tagline">PW &amp; Next Toppers Study Hub</string>
+    <string name="sign_in_headline">Crack JEE, NEET &amp; Board Exams with Focus</string>
+    <string name="sign_in_subtitle">Structured PW &amp; Next Toppers batches, timestamped classes, DPPs, revision notes, and ranker mock tests synced across your devices.</string>
+    <string name="sign_in_google_cta">Sign in with Google</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_batches">Batches</string>
+    <string name="nav_tests">Tests</string>
+    <string name="nav_notes">Notes</string>
+    <string name="nav_planner">Planner</string>
+    <string name="track_pw">PW Batches</string>
+    <string name="track_next_toppers">Next Toppers</string>
+    <string name="enroll_now">Enroll Free</string>
+    <string name="enrolled_badge">Enrolled</string>
+    <string name="start_test">Start Test</string>
+    <string name="submit_test">Submit Test</string>
+    <string name="add_note">Add Note</string>
+    <string name="add_task">Add Goal</string>
+    <string name="sign_out">Sign Out</string>
+</resources>
